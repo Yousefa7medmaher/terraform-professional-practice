@@ -16,6 +16,9 @@ concurrency:
 jobs:
   terraform:
     uses: Yousefa7medmaher/reusable-workflows/.github/workflows/terraform-ci.yml@main
+    with:
+      # broken/ and the upgrade-versions labs are invalid on purpose
+      exclude: "(^|/)modules/|/broken/|/2d-upgrade-versions/"
 
   shell:
     uses: Yousefa7medmaher/reusable-workflows/.github/workflows/shell-ci.yml@main
